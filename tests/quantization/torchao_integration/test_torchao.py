@@ -676,7 +676,7 @@ class TorchAoAcceleratorTest(TorchAoTest):
 
 
 @require_torchao_version_greater_or_equal("0.11.0")
-@slow
+# @slow
 class TorchAoSerializationTest(unittest.TestCase):
     input_text = "What are we having for dinner?"
     max_new_tokens = 10
@@ -738,7 +738,7 @@ class TorchAoSerializationTest(unittest.TestCase):
 
 
 @require_torchao
-@require_torchao_version_greater_or_equal("0.14.0")
+@require_torchao_version_greater_or_equal("0.15.0")
 class TorchAoSafeSerializationTest(TorchAoSerializationTest):
     # called only once for all test in this class
     @classmethod
