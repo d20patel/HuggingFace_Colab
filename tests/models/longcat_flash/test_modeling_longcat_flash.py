@@ -297,6 +297,13 @@ class LongcatFlashModelTest(CausalLMModelTest, unittest.TestCase):
             if not model_class._supports_flash_attn:
                 self.skipTest(f"{model_class.__name__} does not support Flash Attention 2")
             config, inputs_dict = self.model_tester.prepare_config_and_inputs_for_common()
+
+            if config.qk_head_dim != config.v_head_dim:
+                self.skipTest(
+                    reason="Flash Attention 2 requires qk_head_dim == v_head_dim, but got "
+                    f"qk_head_dim={config.qk_head_dim}, v_head_dim={config.v_head_dim}"
+                )
+
             model = model_class(config)
             with tempfile.TemporaryDirectory() as tmpdirname:
                 model.save_pretrained(tmpdirname)
